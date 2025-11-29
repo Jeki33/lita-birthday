@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Garden Mystery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0e0d0d 0%, #d5cffe 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Falling flowers animation */
+        .flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 22px;
+            animation: fall linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main content container */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Transparent box styling */
+        .content-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Name input styling */
+        .name-input-text {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .name-input::placeholder {
+            color: rgba(45, 55, 72, 0.6);
+        }
+
+        /* Text styling */
+        .question-text {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .response-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #e53e3e;
+            margin: 20px 0;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .reveal-text {
+            font-size: 22px;
+            color: #2d3748;
+            margin: 25px 0;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Button styling */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #151917, #38a169);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #f56565, #e53e3e);
+            color: white;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 101, 101, 0.4);
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Flower boxes */
+        .flower-boxes {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .flower-box {
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: #2d3748;
+            min-width: 150px;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+
+        /* Shiny/glossy effect */
+        .flower-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .flower-box:hover::before {
+            animation: shine 1.5s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .flower-box.tulip {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.6), rgba(255, 255, 255, 0.4));
+            box-shadow: 0 8px 32px rgba(255, 182, 193, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .flower-box.roses {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.6), rgba(255, 255, 255, 0.4));
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .flower-box.lily {
+            background: linear-gradient(135deg, rgba(255, 192, 203, 0.6), rgba(255, 255, 255, 0.4));
+            box-shadow: 0 8px 32px rgba(255, 192, 203, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .flower-box:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Slide up animation for flower boxes */
+        .flower-box.slide-up {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Animated flower emojis */
+        .flower-emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+            animation: floatAndRotate 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAndRotate {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-8px) rotate(5deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(-5px) rotate(-3deg) scale(1.05);
+            }
+            75% {
+                transform: translateY(-10px) rotate(8deg) scale(1.08);
+            }
+        }
+
+        .flower-box:hover .flower-emoji {
+            animation: bounceAndSpin 0.6s ease;
+        }
+
+        @keyframes bounceAndSpin {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.3) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .flower-name {
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: capitalize;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Fade out animation */
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .question-text, .name-input-text {
+                font-size: 20px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flower-boxes {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .content-box {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+
+        .typing-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #2d3748;
+            margin: 15px 0;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-right: 2px solid #2d3748;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: blink-caret 1s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #2d3748; }
+        }
+
+        /* Remove cursor class */
+        .no-cursor {
+            border-right: none !important;
+            animation: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling flowers container -->
+    <div class="flower-container" id="flowerContainer"></div>
+
+    <!-- Background music -->
+    <audio id="backgroundMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main content -->
+    <div class="main-container">
+        <!-- Name input section -->
+        <div class="content-box" id="nameInputBox">
+            <div class="name-input-text">Siapa nama kamu?</div>
+            <input type="text" class="name-input" id="nameInput" placeholder="Masukkan nama kamu..." maxlength="20">
+            <div class="button-container">
+                <button class="btn btn-submit" id="submitNameBtn">Submit</button>
+            </div>
+        </div>
+
+        <!-- Initial question -->
+        <div class="content-box hidden" id="questionBox">
+            <div class="question-text" id="questionText">Kamu penasaran gak sih ini apa?</div>
+            <div class="button-container">
+                <button class="btn btn-yes" id="yesBtn">Yes</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Combined response box with typing effect -->
+        <div class="content-box hidden" id="combinedResponseBox">
+            <div class="typing-text" id="typingText"></div>
+        </div>
+
+        <!-- Flower selection boxes -->
+        <div class="content-box hidden" id="flowerBoxes">
+            <div class="flower-boxes">
+                <a href="cake/index.html" class="flower-box tulip">
+                    <span class="flower-emoji">🎂</span>
+                    <div class="flower-name">Cake</div>
+                </a>
+                <a href="letter-project/index.html" class="flower-box roses">
+                    <span class="flower-emoji">💌</span>
+                    <div class="flower-name">letter</div>
+                </a>
+                <a href="tulip/tulip.html" class="flower-box lily">
+                    <span class="flower-emoji">🎁</span>
+                    <div class="flower-name">Gift</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userName = '';
+
+        // Create falling flowers - faster and more frequent
+        function createFallingFlowers() {
+            const flowers = ['🌸', '🌷', '🌼', '💐', '🎂', '🍰', '🧁', '✨'];
+            const container = document.getElementById('flowerContainer');
+            
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                flower.style.animationDelay = Math.random() * 1 + 's';
+                
+                container.appendChild(flower);
+                
+                // Remove flower after animation
+                setTimeout(() => {
+                    if (flower.parentNode) {
+                        flower.parentNode.removeChild(flower);
+                    }
+                }, 4000);
+            }, 150);
+        }
+
+        // Enhanced typing animation function
+        function typeText(element, texts, callback) {
+            let textIndex = 0;
+            let charIndex = 0;
+            let currentText = '';
+            
+            function type() {
+                if (textIndex < texts.length) {
+                    if (charIndex < texts[textIndex].length) {
+                        currentText += texts[textIndex].charAt(charIndex);
+                        element.innerHTML = currentText;
+                        charIndex++;
+                        
+                        // Check if we've reached "isinya" in the last text
+                        if (textIndex === texts.length - 1 && texts[textIndex].substring(0, charIndex).includes('isinya')) {
+                            // Remove cursor and show flower boxes
+                            setTimeout(() => {
+                                element.classList.add('no-cursor');
+                                showFlowerBoxes();
+                            }, 500);
+                        }
+                        
+                        setTimeout(type, 100);
+                    } else {
+                        if (textIndex < texts.length - 1) {
+                            currentText += '<br>';
+                            element.innerHTML = currentText;
+                            textIndex++;
+                            charIndex = 0;
+                            setTimeout(type, 500);
+                        } else {
+                            // Final text completed
+                            if (callback) callback();
+                        }
+                    }
+                }
+            }
+            
+            type();
+        }
+
+        // Function to show flower boxes with slide-up animation
+        function showFlowerBoxes() {
+            const flowerBoxesContainer = document.getElementById('flowerBoxes');
+            const combinedResponseBox = document.getElementById('combinedResponseBox');
+            
+            // Hide the typing text box with fade out animation
+            combinedResponseBox.classList.add('fade-out');
+            setTimeout(() => {
+                combinedResponseBox.classList.add('hidden');
+                combinedResponseBox.classList.remove('fade-out');
+            }, 500);
+            
+            // Show flower boxes
+            flowerBoxesContainer.classList.remove('hidden');
+            
+            const boxes = flowerBoxesContainer.querySelectorAll('.flower-box');
+            boxes.forEach((box, index) => {
+                setTimeout(() => {
+                    box.classList.add('slide-up');
+                }, index * 200); // Stagger the animations
+            });
+        }
+
+        // Start background music
+        function startMusic() {
+            const music = document.getElementById('backgroundMusic');
+            music.volume = 0.3;
+            music.play().catch(e => console.log('Music autoplay prevented'));
+        }
+
+        // Name input handling
+        document.getElementById('submitNameBtn').addEventListener('click', function() {
+            const nameInput = document.getElementById('nameInput');
+            userName = nameInput.value.trim();
+            
+            if (userName === '') {
+                nameInput.style.borderColor = 'rgba(245, 101, 101, 0.6)';
+                nameInput.placeholder = 'Nama tidak boleh kosong!';
+                return;
+            }
+            
+            // Hide name input box
+            document.getElementById('nameInputBox').classList.add('hidden');
+            
+            // Update question text with name and show question box
+            const questionText = document.getElementById('questionText');
+            questionText.textContent = `Hai ${userName}, penasaran gak sih ini apa?`;
+            
+            setTimeout(() => {
+                document.getElementById('questionBox').classList.remove('hidden');
+            }, 300);
+        });
+
+        // Allow Enter key to submit name
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('submitNameBtn').click();
+            }
+        });
+
+        // Button interactions
+        let noClickCount = 0;
+        const maxNoClicks = 3;
+
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            // Hide question box
+            document.getElementById('questionBox').classList.add('hidden');
+            
+            // Show combined response box and start typing
+            setTimeout(() => {
+                document.getElementById('combinedResponseBox').classList.remove('hidden');
+                const typingElement = document.getElementById('typingText');
+                const texts = [
+                    'Yah kepo 😏',
+                    'Canda canda, hehe 😄',
+                    'Okay... ini diaa isinya'
+                ];
+                
+                typeText(typingElement, texts);
+            }, 500);
+        });
+
+        document.getElementById('noBtn').addEventListener('click', function() {
+            noClickCount++;
+            const noBtn = this;
+            
+            if (noClickCount < maxNoClicks) {
+                // Move button to random position
+                const container = noBtn.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                
+                const newX = Math.random() * maxX;
+                const newY = Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+                
+                // Add shake animation
+                noBtn.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    noBtn.style.animation = '';
+                }, 500);
+            } else {
+                // Hide the no button completely
+                noBtn.style.opacity = '0';
+                noBtn.style.transform = 'scale(0)';
+                setTimeout(() => {
+                    noBtn.style.display = 'none';
+                }, 300);
+            }
+        });
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createFallingFlowers();
+            
+            // Try to start music on first user interaction
+            document.addEventListener('click', startMusic, { once: true });
+        });
+    </script>
+</body>
+</html>
